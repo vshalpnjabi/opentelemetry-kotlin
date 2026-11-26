@@ -239,6 +239,11 @@ public abstract interface class io/opentelemetry/kotlin/logging/model/ReadableLo
 	public abstract fun toLogRecordData ()Lio/opentelemetry/kotlin/logging/data/LogRecordData;
 }
 
+public abstract interface class io/opentelemetry/kotlin/metrics/MetricExporter {
+	public abstract fun export (Ljava/util/List;)Lio/opentelemetry/kotlin/metrics/export/ExportResult;
+	public abstract fun shutdown ()Lio/opentelemetry/kotlin/metrics/export/ExportResult;
+}
+
 public final class io/opentelemetry/kotlin/metrics/data/AggregationTemporality : java/lang/Enum {
 	public static final field CUMULATIVE Lio/opentelemetry/kotlin/metrics/data/AggregationTemporality;
 	public static final field DELTA Lio/opentelemetry/kotlin/metrics/data/AggregationTemporality;
@@ -330,6 +335,17 @@ public abstract interface class io/opentelemetry/kotlin/metrics/data/SumData$Dou
 }
 
 public abstract interface class io/opentelemetry/kotlin/metrics/data/SumData$LongSumData : io/opentelemetry/kotlin/metrics/data/SumData {
+}
+
+public abstract class io/opentelemetry/kotlin/metrics/export/ExportResult {
+}
+
+public final class io/opentelemetry/kotlin/metrics/export/ExportResult$Failure : io/opentelemetry/kotlin/metrics/export/ExportResult {
+	public static final field INSTANCE Lio/opentelemetry/kotlin/metrics/export/ExportResult$Failure;
+}
+
+public final class io/opentelemetry/kotlin/metrics/export/ExportResult$Success : io/opentelemetry/kotlin/metrics/export/ExportResult {
+	public static final field INSTANCE Lio/opentelemetry/kotlin/metrics/export/ExportResult$Success;
 }
 
 public final class io/opentelemetry/kotlin/metrics/instrument/InstrumentKind : java/lang/Enum {

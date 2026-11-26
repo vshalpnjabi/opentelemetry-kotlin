@@ -165,8 +165,8 @@ fun initWithSeveralProcessors(): OpenTelemetrySdk = createOpenTelemetry {
 
 These functions are available inside `export { }`:
 
-| Function                                                  | What it does                                                                       | Module                  |
-|-----------------------------------------------------------|------------------------------------------------------------------------------------|-------------------------|
+| Function                                                                              | What it does                                                                       | Module                  |
+|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|-------------------------|
 | `batchSpanProcessor`, `batchLogRecordProcessor`           | Buffer telemetry and export it in batches. Use these in production.                | `implementation`        |
 | `simpleSpanProcessor`, `simpleLogRecordProcessor`         | Export each span or log record as soon as it ends. Useful for debugging.           | `implementation`        |
 | `compositeSpanProcessor`, `compositeLogRecordProcessor`   | Pass telemetry to several processors, in order.                                    | `implementation`        |
@@ -174,7 +174,7 @@ These functions are available inside `export { }`:
 | `stdoutSpanExporter`, `stdoutLogRecordExporter`           | Print telemetry to the platform log (Java logging on JVM).                                               | `implementation`        |
 | `otlpHttpSpanExporter`, `otlpHttpLogRecordExporter`       | Send telemetry to an OTLP/HTTP endpoint.                                           | `exporters-otlp`        |
 | `persistingSpanProcessor`, `persistingLogRecordProcessor` | Write telemetry to disk before exporting, so it survives the process being killed. | `exporters-persistence` |
-| `inMemorySpanExporter`, `inMemoryLogRecordExporter`       | Keep telemetry in memory, for tests.                                               | `exporters-in-memory`   |
+| `inMemorySpanExporter`, `inMemoryLogRecordExporter`, `inMemoryMetricExporter` | Keep telemetry in memory, for tests.                                               | `exporters-in-memory`   |
 
 You can also implement `SpanProcessor`, `SpanExporter`, `LogRecordProcessor` or
 `LogRecordExporter` yourself and return your own implementation from `export { }`.

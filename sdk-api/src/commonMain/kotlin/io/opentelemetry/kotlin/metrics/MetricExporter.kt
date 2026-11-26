@@ -14,19 +14,19 @@ import io.opentelemetry.kotlin.metrics.export.ExportResult
  * @see io.opentelemetry.kotlin.logging.LogRecordExporter
  */
 @ExperimentalApi
-interface MetricExporter {
+public interface MetricExporter {
     /**
      * Exports a batch of metrics to the backend system.
      *
      * @param metrics The metrics to export.
      * @return The result of the export operation.
      */
-    fun export(metrics: List<MetricData>): ExportResult
+    public fun export(metrics: List<MetricData>): ExportResult
 
     /**
      * Called when the exporter is no longer needed and should release any resources.
      *
      * @return The result of the shutdown operation.
      */
-    fun shutdown(): ExportResult
+    public fun shutdown(): ExportResult
 }
